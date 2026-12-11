@@ -1,0 +1,541 @@
+/* ===============================
+   GLOBAL RESET & BASE
+================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  overflow-x: hidden;
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+  color: #222;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ===============================
+   NAVBAR (FLEXBOX)
+================================ */
+.navbar {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 70px;
+  background: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.nav-toggle-checkbox,
+.search-toggle-checkbox {
+  display: none;
+}
+
+.navbar-left a {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-left img {
+  height: 45px;
+  width: auto;
+}
+
+.navbar-center {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.navbar-center a {
+  text-decoration: none;
+  color: #f44336;
+  font-weight: bold;
+  white-space: nowrap;
+  transition: transform 0.2s, color 0.2s;
+}
+
+.navbar-center a:hover,
+.navbar-center a.active {
+  color: #ff6347;
+  transform: scale(1.06);
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.search-icon {
+  cursor: pointer;
+  font-size: 18px;
+  user-select: none;
+}
+
+.cart-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.cart-btn img {
+  width: 26px;
+  height: auto;
+}
+
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background-color: #f44336;
+  color: #fff;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 50%;
+}
+
+.login-btn {
+  padding: 8px 16px;
+  background: #f02544;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.login-btn:hover {
+  background: #d71f3b;
+}
+
+.navbar-search {
+  display: none;
+  position: absolute;
+  top: 72px;
+  right: 20px;
+  background: #fff;
+  padding: 10px 14px;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+  gap: 8px;
+  z-index: 999;
+}
+
+.search-toggle-checkbox:checked ~ .navbar-search {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-search input {
+  padding: 8px 12px;
+  width: 220px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+}
+
+.navbar-search button {
+  padding: 8px 14px;
+  background: #f02544;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.hamburger {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+  user-select: none;
+  line-height: 1;
+}
+
+.hamburger-menu {
+  position: fixed;
+  top: 72px;
+  right: 16px;
+  min-width: 200px;
+  background: #fff;
+  padding: 16px 20px;
+  border-radius: 10px;
+  display: none;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  z-index: 999;
+}
+
+.hamburger-menu a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.hamburger-menu a:hover,
+.hamburger-menu a.active {
+  color: #f44336;
+}
+
+/* ===============================
+   MENU PAGE (FLEXBOX)
+================================ */
+.menu-container {
+  flex: 1;
+  padding: 2.5rem 8% 4rem;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-header {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 3rem;
+}
+
+.menu-title {
+  text-align: center;
+  font-size: 2.625rem;
+  color: #ff6b6b;
+  position: relative;
+  display: inline-block;
+}
+
+.menu-title::after {
+  content: "";
+  display: block;
+  width: 60%;
+  height: 0.25rem;
+  background-color: #1dd1a1;
+  margin: 0.5rem auto 0;
+  border-radius: 0.125rem;
+}
+
+/* First row */
+.menu-row {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+
+/* Remaining items */
+.menu-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: center;
+}
+
+.menu-card {
+  flex: 1 1 13.75rem;
+  max-width: 16rem;
+  background: #fff;
+  border-radius: 0.75rem;
+  padding: 0.9375rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.menu-card:hover {
+  transform: translateY(-0.3125rem);
+  box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.14);
+}
+
+.menu-image {
+  width: 100%;
+  height: 10rem;
+  object-fit: cover;
+  border-radius: 0.75rem;
+}
+
+.menu-name {
+  margin: 0.75rem 0 0.3125rem;
+  font-size: 1.0625rem;
+  color: #222;
+}
+
+.menu-description {
+  font-size: 0.875rem;
+  color: #555;
+  margin: 0.3125rem 0 0.625rem;
+  line-height: 1.45;
+}
+
+.menu-price {
+  font-weight: bold;
+  font-size: 1.0625rem;
+  color: #222;
+  margin-bottom: 0.75rem;
+}
+
+.menu-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.625rem;
+}
+
+.menu-order-btn,
+.menu-add-cart-btn {
+  flex: 1;
+  padding: 0.55rem 0.4rem;
+  border: none;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-decoration: none;
+  text-align: center;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.menu-order-btn:hover,
+.menu-add-cart-btn:hover {
+  opacity: 0.92;
+  transform: scale(1.02);
+}
+
+.menu-order-btn {
+  background-color: #ff6b6b;
+  color: #fff;
+}
+
+.menu-add-cart-btn {
+  background-color: #1dd1a1;
+  color: #fff;
+}
+
+/* ===============================
+   FOOTER (FLEXBOX)
+================================ */
+.footer {
+  margin-top: auto;
+  background-color: #1f1f1f;
+  color: #fff;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-top {
+  text-align: center;
+  padding: 2.5rem 1.25rem 1.25rem;
+}
+
+.footer-top h2 {
+  font-size: 1.75rem;
+  margin-bottom: 0.9375rem;
+}
+
+.footer-top p {
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 75rem;
+  margin: 0 auto;
+  color: #ddd;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-around;
+  padding: 1.25rem 10%;
+  flex-wrap: wrap;
+  gap: 1.875rem;
+}
+
+.footer-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-section h4 {
+  font-size: 1.125rem;
+  margin-bottom: 0.625rem;
+  text-transform: uppercase;
+}
+
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-section ul li {
+  margin-bottom: 0.5rem;
+}
+
+.footer-section ul li a {
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-section ul li a:hover {
+  color: #ff4c24;
+}
+
+.footer-section p {
+  margin-bottom: 0.5rem;
+  color: #ddd;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding: 0.9375rem 1rem;
+  background-color: #151515;
+  font-size: 0.875rem;
+  color: #ccc;
+}
+
+/* ===============================
+   RESPONSIVE MEDIA QUERIES
+================================ */
+@media (max-width: 1024px) {
+  .menu-container {
+    padding: 2.25rem 5% 3.5rem;
+  }
+
+  .menu-card {
+    flex: 1 1 13rem;
+    max-width: 15rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .navbar-center,
+  .login-btn {
+    display: none;
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  .nav-toggle-checkbox:checked ~ .hamburger-menu {
+    display: flex;
+  }
+}
+
+@media (max-width: 768px) {
+  .menu-title {
+    font-size: 2.125rem;
+  }
+
+  .menu-header {
+    margin-bottom: 2rem;
+  }
+
+  .menu-row {
+    margin-bottom: 1.5rem;
+  }
+
+  .menu-card {
+    flex: 1 1 calc(50% - 1rem);
+    max-width: 18.75rem;
+  }
+
+  .menu-description,
+  .menu-order-btn,
+  .menu-add-cart-btn {
+    font-size: 0.8125rem;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.25rem;
+  }
+
+  .footer-top h2 {
+    font-size: 1.5rem;
+  }
+
+  .footer-top p {
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 0 14px;
+  }
+
+  .navbar-left img {
+    height: 38px;
+  }
+
+  .navbar-search {
+    left: 12px;
+    right: 12px;
+  }
+
+  .navbar-search input {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+
+  .hamburger-menu {
+    left: 14px;
+    right: 14px;
+  }
+
+  .menu-container {
+    padding: 1.75rem 4% 3rem;
+  }
+
+  .menu-title {
+    font-size: 1.875rem;
+  }
+
+  .menu-row,
+  .menu-cards {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .menu-card {
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: 21rem;
+  }
+
+  .menu-buttons {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .menu-order-btn,
+  .menu-add-cart-btn {
+    padding: 0.55rem 0;
+    font-size: 0.8125rem;
+  }
+}

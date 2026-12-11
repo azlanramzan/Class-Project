@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tomato - Home</title>
+    <link rel="stylesheet" href="css/index.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar">
+      <input type="checkbox" id="menu-toggle" class="nav-toggle-checkbox" />
+      <input type="checkbox" id="search-toggle" class="search-toggle-checkbox" />
+
+      <div class="navbar-left">
+        <a href="index.html">
+          <img src="assets/logo.png" alt="Tomato Logo" />
+        </a>
+      </div>
+
+      <div class="navbar-center">
+        <a href="index.html" class="active">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="about.html">About</a>
+        <a href="delivery.html">Delivery</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+
+      <div class="navbar-right">
+        <label for="search-toggle" class="search-icon" title="Search" aria-label="Toggle search">🔍</label>
+
+        <a href="cart.html" class="cart-btn" aria-label="Cart">
+          <img src="assets/basket_icon.png" alt="Cart" />
+          <span class="cart-count">2</span>
+        </a>
+
+        <a href="login.html" class="login-btn">Login</a>
+
+        <label for="menu-toggle" class="hamburger" aria-label="Toggle menu">☰</label>
+      </div>
+
+      <form class="navbar-search" action="menu.html" method="get">
+        <input type="text" name="q" placeholder="Search food..." />
+        <button type="submit">Go</button>
+      </form>
+
+      <div class="hamburger-menu">
+        <a href="index.html" class="active">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="about.html">About</a>
+        <a href="delivery.html">Delivery</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="login.html">Login</a>
+        <a href="cart.html">Cart (2)</a>
+      </div>
+    </nav>
+
+    <!-- Main Home Content -->
+    <main class="home">
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="hero-text">
+          <h1>Food and groceries delivery</h1>
+          <p>from Lahore’s best restaurants and shops</p>
+        </div>
+        <div class="hero-img">
+          <img src="assets/header_img.png" alt="Delicious food delivery hero" />
+        </div>
+      </section>
+
+      <!-- Featured Cards Section -->
+      <section class="home-images">
+        <div class="image-card">
+          <img src="assets/menu_1.png" alt="Fresh Salad" />
+          <h4>Fresh Salad</h4>
+          <p>Healthy and fresh salads delivered fast</p>
+        </div>
+
+        <div class="image-card">
+          <img src="assets/menu_2.png" alt="Hot Rolls" />
+          <h4>Hot Rolls</h4>
+          <p>Crispy rolls with delicious fillings</p>
+        </div>
+
+        <div class="image-card">
+          <img src="assets/menu_3.png" alt="Sweet Desserts" />
+          <h4>Sweet Desserts</h4>
+          <p>Sweet treats for your cravings</p>
+        </div>
+
+        <div class="image-card">
+          <img src="assets/menu_4.png" alt="Fresh Sandwich" />
+          <h4>Fresh Sandwich</h4>
+          <p>Fresh Sandwich treats for your cravings</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-top">
+        <h2>Welcome to Tomato</h2>
+        <p>
+          Your ultimate solution for fast and reliable food ordering and delivery!
+          Our application connects food enthusiasts with their favorite restaurants and
+          provides a seamless ordering experience. Explore a wide variety of cuisines,
+          customize your orders, and enjoy fast deliveries right to your doorstep.
+        </p>
+      </div>
+
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>COMPANY</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="delivery.html">Delivery</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>GET IN TOUCH</h4>
+          <p>+92301111111</p>
+          <p>tomato19935@gmail.com</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        &copy; 2026 Tomato. All rights reserved.
+      </div>
+    </footer>
+  </body>
+</html>
